@@ -31,7 +31,7 @@ Em resumo: **instala o Windows sozinho**.
   
 A forma mais fácil (e segura) é usar o gerador online:  
   
-👉 **https://schneegans.de/windows/unattend-generator/**  
+👉 **[https://schneegans.de/windows/unattend-generator/](https://schneegans.de/windows/unattend-generator/)**  
   
 Esse site:  
 - Gera XML válido  
@@ -63,7 +63,7 @@ sudo pacman -S p7zip cdrtools
 ## Instalação  
   
 ```bash  
-git clone https://github.com/SEU_USUARIO/unawin.git  
+git clone https://github.com/lguifcosta/unawin.git  
 cd unawin  
 ./install.sh  
 ```  
