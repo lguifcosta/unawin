@@ -1,0 +1,63 @@
+#!/bin/bash
+set -e
+
+OUTPUT=""
+INPUT=""
+XML=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+  -o)
+    OUTPUT="$2"
+    shift 2
+    ;;
+  -x)
+    XML="$2"
+    shift 2
+    ;;
+  -h)
+    echo "uso: $0 [arquivo.iso] -x arquivo.xml [-o saida.iso]"
+    exit 0
+    ;;
+  -*)
+    echo "flag inválida: $1"
+    exit 1
+    ;;
+  *)
+    # argumento posicional (ISO)
+    INPUT="$1"
+    shift
+    ;;
+  esac
+done
+
+# Validações
+: "${INPUT:?arquivo ISO não informado}"
+: "${XML:?arquivo XML não informado}"
+OUTPUT="${OUTPUT:-output.iso}"
+
+TMPDIR="$(mktemp -d)"
+
+echo "EXTRAINDO ISO"
+7z x "$INPUT" -o"$TMPDIR"
+
+echo "COPIANDO AUTOUNATTEND"
+cp "$XML" "$TMPDIR/autounattend.xml"
+
+echo "CRIANDO ISO"
+mkisofs \
+  -o "$OUTPUT" \
+  -iso-level 3 \
+  -UDF \
+  -b boot/etfsboot.com \
+  -no-emul-boot \
+  -boot-load-size 8 \
+  -boot-info-table \
+  -eltorito-alt-boot \
+  -eltorito-boot efi/microsoft/boot/efisys.bin \
+  -no-emul-boot \
+  "$TMPDIR"
+
+rm -rf "$TMPDIR"
+
+echo "OK: $OUTPUT"
