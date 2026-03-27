@@ -105,14 +105,17 @@ unawin -x lab.xml Win10.iso
 
 ### Requisitos
 
-- [7-Zip](https://www.7-zip.org/)
-- [Windows ADK](https://learn.microsoft.com/windows-hardware/get-started/adk-install) (para o `oscdimg`)
+Nenhum — o instalador cuida de tudo automaticamente via **Chocolatey**.
 
-> Durante a instalação do Windows ADK, basta selecionar **Deployment Tools**.
+Dependências instaladas automaticamente:
+- [7-Zip](https://www.7-zip.org/) — extração da ISO
+- [Windows ADK](https://learn.microsoft.com/windows-hardware/get-started/adk-install) — ferramenta `oscdimg` para recriar a ISO
+
+> Se o Chocolatey ainda não estiver presente na máquina, o instalador o instala antes de prosseguir.
 
 ### Instalação
 
-Abra o PowerShell como administrador e execute:
+Abra o PowerShell **como administrador** e execute:
 
 ```powershell
 git clone https://github.com/SEU_USUARIO/unawin.git
@@ -120,12 +123,10 @@ cd unawin\windows
 .\install.ps1
 ```
 
-O script instala `unawin.ps1` e um wrapper `unawin.cmd` em `%USERPROFILE%\AppData\Local\Microsoft\WindowsApps`, que já está no PATH por padrão.
-
-Caso o PowerShell bloqueie a execução, rode antes:
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
+O script:
+1. Instala o Chocolatey (se necessário)
+2. Instala as dependências via `choco`
+3. Copia `unawin.ps1` e um wrapper `unawin.cmd` para `%USERPROFILE%\AppData\Local\Microsoft\WindowsApps` (já no PATH por padrão)
 
 ### Uso
 
